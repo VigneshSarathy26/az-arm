@@ -1,0 +1,17 @@
+# Secrets & Local Configurations
+.env
+*.env
+*.local
+credentials.json
+secrets.json
+
+# Test Results & Temp Files
+test-results/
+TestResults/
+*.log
+*.tmp
+.arm-ttk/
+
+# OS Files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "itemDisplayName": "Azure IaC Deployment",
+    "description": "Complete Azure ARM environment template repository structure",
+    "summary": "IaC setup for enterprise deployment",
+    "githubUsername": "VigneshSarathy26",
+    "dateUpdated": "2026-05-29"
+  }
+}

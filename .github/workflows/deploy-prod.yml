@@ -1,0 +1,29 @@
+name: Deploy to PROD
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'arm-templates/**'
+
+jobs:
+  deploy:
+    name: Deploy to PROD Environment
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v3
+
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Deploy ARM Template
+        uses: azure/arm-deploy@v1
+        with:
+          subscriptionId: ${{ secrets.AZURE_SUBSCRIPTION }}
+          resourceGroupName: ${{ secrets.AZURE_RG_PROD }}
+          template: ./arm-templates/azuredeploy.json
+          parameters: ./arm-templates/environments/prod/azuredeploy.parameters.prod.json

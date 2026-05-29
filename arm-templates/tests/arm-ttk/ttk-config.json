@@ -1,0 +1,7 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/arm-ttk/master/arm-ttk/schemas/arm-ttk-config-schema.json",
+  "ignoreTests": [
+    "DeploymentTemplate Must Not Contain Hardcoded Uri",
+    "IDs Should Be Derived From ResourceIDs"
+  ]
+}

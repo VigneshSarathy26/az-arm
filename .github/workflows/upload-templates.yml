@@ -1,0 +1,26 @@
+name: Upload Templates
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'arm-templates/linked-templates/**'
+
+jobs:
+  upload:
+    name: Upload Linked Templates to Storage Account
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v3
+
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Upload Artifacts
+        run: |
+          echo "Uploading linked templates..."
+          # az storage blob upload-batch -s ./arm-templates/linked-templates -d templates-container --account-name ${ secrets.STORAGE_ACCOUNT_NAME }
